@@ -165,7 +165,13 @@ export default function MapInterface({
                 size={200}
                 image="/images/profile.jpeg?height=200&width=200"
                 label="Zuhayr Ahmed"
-                subLabel={expanded ? (activeSection === "about" ? "View less" : "About Me") : "Click to explore"}
+                subLabel={
+                  expanded
+                    ? activeSection === "about"
+                      ? "Click to close About Me"
+                      : "Click again to open About Me"
+                    : "Click to explore"
+                }
                 expanded={expanded}
                 glow={!expanded}
                 active={activeSection === "about"}

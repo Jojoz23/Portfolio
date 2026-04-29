@@ -5,7 +5,7 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, Github, X } from "lucide-react"
+import { ExternalLink, FileText, Github, X } from "lucide-react"
 import type { Project } from "@/types"
 
 type ProjectsNodeProps = {
@@ -14,6 +14,22 @@ type ProjectsNodeProps = {
 
 export default function ProjectsNode({ projects }: ProjectsNodeProps) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+
+  const parseStructuredDescription = (text: string) => {
+    const sectionLabels = ["Overview", "Architecture", "What I built", "Challenges", "Outcome"]
+    const sections = sectionLabels
+      .map((label) => {
+        const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        const regex = new RegExp(`${escaped}:\\s*(.*?)(?=(?:${sectionLabels
+          .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+          .join("|")}):|$)`, "i")
+        const match = text.match(regex)
+        return match ? { label, content: match[1].trim() } : null
+      })
+      .filter((entry): entry is { label: string; content: string } => entry !== null)
+
+    return sections
+  }
 
   const openDetails = (project: Project) => {
     setSelectedProject(project)
@@ -90,6 +106,19 @@ export default function ProjectsNode({ projects }: ProjectsNodeProps) {
                   </a>
                 </Button>
               )}
+              {project.paperUrl && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="bg-gradient-to-r from-amber-500/10 to-amber-500/5 hover:from-amber-500/20 hover:to-amber-500/10 border-amber-500/20 flex-1"
+                  asChild
+                >
+                  <a href={project.paperUrl} target="_blank" rel="noopener noreferrer">
+                    <FileText className="h-4 w-4 mr-2" />
+                    Paper
+                  </a>
+                </Button>
+              )}
               {project.githubUrl && (
                 <Button
                   variant="outline"
@@ -143,7 +172,23 @@ export default function ProjectsNode({ projects }: ProjectsNodeProps) {
                   />
                 </div>
               )}
-              <p className="text-base mb-4 leading-relaxed">{selectedProject.fullDescription}</p>
+              {(() => {
+                const structuredSections = parseStructuredDescription(selectedProject.fullDescription)
+                if (structuredSections.length > 0) {
+                  return (
+                    <div className="mb-5 space-y-3">
+                      {structuredSections.map((section) => (
+                        <div key={section.label} className="rounded-lg border border-border/60 p-3">
+                          <h4 className="text-sm font-semibold text-primary mb-1">{section.label}</h4>
+                          <p className="text-sm leading-relaxed">{section.content}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )
+                }
+
+                return <p className="text-base mb-4 leading-relaxed">{selectedProject.fullDescription}</p>
+              })()}
               {selectedProject.features && (
                 <div className="mb-4">
                   <h4 className="text-lg font-bold mb-3">Features:</h4>
@@ -176,6 +221,19 @@ export default function ProjectsNode({ projects }: ProjectsNodeProps) {
                     <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="h-4 w-4 mr-2" />
                       Live Demo
+                    </a>
+                  </Button>
+                )}
+                {selectedProject.paperUrl && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="bg-gradient-to-r from-amber-500/10 to-amber-500/5 hover:from-amber-500/20 hover:to-amber-500/10 border-amber-500/20 flex-1"
+                    asChild
+                  >
+                    <a href={selectedProject.paperUrl} target="_blank" rel="noopener noreferrer">
+                      <FileText className="h-4 w-4 mr-2" />
+                      Paper
                     </a>
                   </Button>
                 )}

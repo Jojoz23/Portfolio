@@ -53,5 +53,6 @@ export type Project = {
   image?: string
   features?: string[]
   liveUrl?: string
+  paperUrl?: string
   githubUrl?: string
 }
