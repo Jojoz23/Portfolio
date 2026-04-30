@@ -10,7 +10,7 @@ export const experienceData: Experience[] = [
     startDate: new Date("2025-09-01"),
     endDate: null,
     description:
-      "Sole SDE building production automation systems for accounting workflows. Built and deployed Bookeepifier (PDF -> Excel -> IIF) with standardized multi-bank/card extraction, Random Forest + Neural Network categorization, confidence-guided review, transfer de-duplication, and GST/HST-aware export controls. Built and deployed a private Django shareholder-agreement app on Render using Jinja2 + python-docx + Postgres, and developed company websites with Next.js/React/Tailwind on Vercel.",
+      "Overview: As the sole SDE at Saturday Accounting Forum, I own end-to-end delivery across internal accounting automation and client-facing software. The work is production-oriented and tied directly to real bookkeeping/compliance workflows. What I built: I built and deployed Bookeepifier as a two-stage pipeline (PDF -> Excel extraction/categorization -> IIF export) with standardized multi-bank/card support (TD, Scotia, Tangerine, CIBC, National Bank, RBC, BMO, Meridian; TD Visa, Scotia Visa, RBC Mastercard, BMO CC, NB Company CC, AMEX). I productionized Random Forest + Neural Network classifiers using TF-IDF transaction text and engineered date/amount features, shipped confidence-scored outputs for review-first workflows, and added export safety controls including account normalization, transfer de-duplication, and GST/HST handling. I also built and deployed a private Django Shareholder Agreement Maker on Render with dynamic intake validation (including 100% ownership checks), modular Jinja2 clause generation, python-docx output formatting, and Postgres-backed deployment/migration workflows. Beyond these systems, I designed and maintained company/sister-company websites with Next.js, TypeScript, React, Tailwind, and Vercel. Architecture/Delivery: I manage full-lifecycle execution including architecture decisions, implementation, production hardening, bug triage, validation/testing passes, and deployment environment setup across services. Impact: These systems reduced repetitive manual effort, improved monthly operational consistency, and expanded SAF's software capability across internal operations and client deliverables.",
     image: "/images/saf.jpeg"
   },
   {
@@ -22,7 +22,7 @@ export const experienceData: Experience[] = [
     startDate: new Date("2024-08-01"),
     endDate: null,
     description:
-      "Managed full-cycle bookkeeping, annual/zero filings, director updates, corporate revivals, personal tax and child-benefit forms, CRA communication, and invoicing/work trackers for federal and Ontario clients.",
+      "Overview: I managed core accounting operations for federal and Ontario corporations with a focus on deadline-sensitive compliance and clean month-end records. Responsibilities: I handled full-cycle bookkeeping and month-end cleanup, annual and zero-filing submissions, director/corporate profile updates, corporate revivals, personal tax preparation, and child-tax/benefit form support. Operations: I served as a direct CRA communication point for notices/queries/follow-ups, coordinated end-to-end client document collection and status updates, issued invoices, tracked receivables, and maintained Excel work trackers for due dates, document state, and completion history across clients. Delivery approach: The role required high-detail execution across parallel files while maintaining low error rates and consistent turnaround. Impact: This improved filing reliability, reduced missed-deadline risk and follow-up delays, and built a stronger operational baseline for later automation workflows.",
     image: "/images/saf.jpeg"
   },
   {
@@ -33,7 +33,8 @@ export const experienceData: Experience[] = [
     location: "Oakville, ON",
     startDate: new Date("2024-07-01"),
     endDate: new Date("2024-08-01"),
-    description: "Supported accounting operations and process documentation during onboarding, then transitioned into paid accounting and engineering responsibilities.",
+    description:
+      "Overview: Initial volunteer/internship phase focused on onboarding into day-to-day accounting operations and client-service workflows. Responsibilities: Supported document organization, data-entry cleanup, and process documentation for recurring filing/bookkeeping tasks. Growth: Built familiarity with SAF's internal systems and compliance rhythms, then transitioned into paid roles with expanding accounting ownership and later software engineering responsibilities. Impact: Helped reduce administrative friction during onboarding periods and created continuity between operations support and future process/automation work.",
     image: "/images/saf.jpeg"
   }
 ]
@@ -68,7 +69,7 @@ export const contactData: Contact[] = [
     id: "1",
     email: "zuhayrfaizan@gmail.com",
     phone: "+1 (647) 764-9933",
-    location: "Etobicoke, ON",
+    location: "Mississauga, ON",
     website: "https://zuhayrfahmed.vercel.app/",
     github: "https://github.com/Jojoz23",
     linkedin: "https://linkedin.com/in/zuhayr-f-ahmed",

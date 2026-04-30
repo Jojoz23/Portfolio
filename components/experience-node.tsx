@@ -33,6 +33,32 @@ export default function ExperienceNode({ experiences }: ExperienceNodeProps) {
     }, {}),
   )
 
+  const parseStructuredDescription = (text: string) => {
+    const sectionLabels = [
+      "Overview",
+      "What I built",
+      "What I worked on",
+      "Responsibilities",
+      "Operations",
+      "Impact",
+      "Notes",
+    ]
+
+    return sectionLabels
+      .map((label) => {
+        const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        const regex = new RegExp(
+          `${escaped}:\\s*(.*?)(?=(?:${sectionLabels
+            .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+            .join("|")}):|$)`,
+          "i",
+        )
+        const match = text.match(regex)
+        return match ? { label, content: match[1].trim() } : null
+      })
+      .filter((entry): entry is { label: string; content: string } => entry !== null)
+  }
+
   return (
     <div className="w-full h-full min-h-screen p-4 sm:p-8">
       {/* Header */}
@@ -153,7 +179,23 @@ export default function ExperienceNode({ experiences }: ExperienceNodeProps) {
                                 {formatDate(role.startDate)} – {formatDate(role.endDate)}
                               </span>
                             </div>
-                            <p className="text-base sm:text-lg leading-relaxed mb-4">{role.description}</p>
+                            {(() => {
+                              const structuredSections = parseStructuredDescription(role.description)
+                              if (structuredSections.length > 0) {
+                                return (
+                                  <div className="mb-4 space-y-3">
+                                    {structuredSections.map((section) => (
+                                      <div key={section.label} className="rounded-lg border border-border/60 p-3">
+                                        <h4 className="text-sm font-semibold text-primary mb-1">{section.label}</h4>
+                                        <p className="text-sm sm:text-base leading-relaxed">{section.content}</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )
+                              }
+
+                              return <p className="text-base sm:text-lg leading-relaxed mb-4">{role.description}</p>
+                            })()}
 
                             {role.location && (
                               <div className="flex items-start mb-4">
